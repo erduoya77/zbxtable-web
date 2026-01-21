@@ -136,7 +136,7 @@ export default {
       rChannelOptions: [
         { value: "mail", label: "邮件" },
         { value: "wechat", label: "微信" },
-        // { value: "dingding", label: "钉钉" },
+        { value: "dingtalk", label: "钉钉" },
         // { value: "sms", label: "短信" },
       ],
       rule: {

@@ -66,7 +66,7 @@ export default {
       rChannelOptions: [
         { value: "mail", label: "邮件" },
         { value: "wechat", label: "微信" },
-        // { value: "dingding", label: "钉钉" },
+        { value: "dingtalk", label: "钉钉" },
         // { value: "sms", label: "短信" },
       ],
       columns: [
@@ -101,7 +101,7 @@ export default {
               if (items == "sms") {
                 allist.push("短信");
               }
-              if (items == "dingding") {
+              if (items == "dingtalk") {
                 allist.push("钉钉");
               }
               if (items == "mail") {
