@@ -147,7 +147,7 @@ export default {
           this.srv = res.data.items.hw_srv || []
           this.srvTitle = this.$t('num_hardware_hosts') + this.srv.length;
         }
-        console.log(this.win)
+        
       }).finally(() => { this.loading = false })
     },
   },

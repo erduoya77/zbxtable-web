@@ -413,7 +413,7 @@ export default {
       this.curHostsList = this.hostsFilterList.slice(0, selectSize);
     }),
     handleFlowChange(value) {
-      console.log(value)
+      
       this.drawerEdge.FlowName = value.label
       this.drawerEdge.FlowID = value.key
       this.selectCell.attr('line/FlowName', this.drawerEdge.FlowName)

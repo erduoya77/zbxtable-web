@@ -52,14 +52,14 @@ export default {
       const res = await zbxSession()
       if (res.data.code == 200) {
         const domain = window.location.hostname // 获取当前访问的域名
-        console.log(domain)
+        
         Cookie.set('zbx_session', res.data.data.items, {
           path: '/zbx',
           domain: domain
         })
-        console.log('Zabbix session cookie set successfully')
+        
       } else {
-        console.log('Zabbix session cookie set failed')
+        
       }
       this.iframeVisible = true
     }

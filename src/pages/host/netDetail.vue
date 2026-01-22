@@ -1456,7 +1456,7 @@ export default {
       })
     },
     handleOk() {
-      console.log('ok')
+      
     }
     //
     // Rowclick(record, index) {
@@ -1465,7 +1465,7 @@ export default {
     //       click: () => { },
     //       dblclick: () => {
     //         this.visible = true;
-    //         console.log(record, index, 2222);
+    //         
     //       }
     //     }
     //   };

@@ -22,7 +22,8 @@
       </a-form-model-item>
     </a-form-model>
     <div class="linux-list">
-      <a-table :loading="loading" :columns="columns" :data-source="list" @change="changePage" :pagination="pagination" :rowKey="(record) => { return record.hostid;}">
+      <div class="table-wrapper">
+        <a-table :loading="loading" :columns="columns" :data-source="list" @change="changePage" :pagination="pagination" :rowKey="(record) => { return record.hostid;}">
         <span slot="hostid" slot-scope="record">{{record.hostid}}</span>
         <div slot="name" slot-scope="record">{{record.name}}</div>
         <div slot="model" slot-scope="record">{{record.model}}</div>
@@ -58,6 +59,7 @@
           <a-button class="pd20 paddingleft0" type="link" size="small" @click="seeDetail(record)">详细信息</a-button>
         </span>
       </a-table>
+      </div>
     </div>
   </page-layout>
 </template>
@@ -251,5 +253,16 @@ export default {
   height: 64px;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
+}
+.linux-list {
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    min-width: 0;
+    /deep/ .ant-table {
+      min-width: 1200px;
+    }
+  }
 }
 </style>

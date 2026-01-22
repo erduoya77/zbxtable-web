@@ -40,7 +40,8 @@
     </a-form-model>
 
     <div class="linux-list">
-      <a-table :loading="loading" :columns="columns" :data-source="list" @expand="getEvent" @change="changePage" :pagination="pagination" :rowKey="(record) => { return record.id;}">
+      <div class="table-wrapper">
+        <a-table :loading="loading" :columns="columns" :data-source="list" @expand="getEvent" @change="changePage" :pagination="pagination" :rowKey="(record) => { return record.id;}">
         <a-table slot="expandedRowRender" :columns="innerColumns" :data-source="innerData" :pagination="false">
           <span slot="notify_time" slot-scope="record">{{record.notify_time | parsetime }}</span>
           <span slot="status" slot-scope="record">
@@ -75,6 +76,7 @@
           <a-button class="pd20" type="link" size="small" @click="analyzeWithDeepseek(record)">AI助手分析</a-button>
         </span>
       </a-table>
+      </div>
     </div>
 
     <!-- 修改分析结果弹窗 -->
@@ -290,7 +292,7 @@ export default {
       this.level = value
     },
     addMutes(record) {
-      console.log(record)
+      
       this.$router.push("/alarm/mutes?hostid=" + record.host_id + '&tenantid=' + record.tenant_id +
         '&host=' + record.host + '&message=' + record.message)
     },
@@ -344,7 +346,7 @@ export default {
       this.init();
     },
     getEvent(exp, record) {
-      console.log(exp, record)
+      
       this.innerData = []
       eventLogGet(record.id).then((resp) => {
         let res = resp.data;
@@ -564,6 +566,18 @@ export default {
   width: 48px;
   height: 48px;
   border-radius: 48px;
+}
+
+.linux-list {
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    min-width: 0;
+    /deep/ .ant-table {
+      min-width: 1200px;
+    }
+  }
 }
 .new-btn {
   border-radius: 2px;

@@ -130,7 +130,7 @@ export default {
     //   hostSearch(params).then((resp) => {
     //     let res = resp.data
     //     if (res.code == 200) {
-    //       console.log(res.data)
+    //       
     //       this.hostonelist = res.data.items || []
     //     }
     //   })
@@ -181,7 +181,7 @@ export default {
       this.egress.out_two = value
     },
     saveData() {
-      console.log(this.egress)
+      
       egressUpdate(this.egress).then((resp) => {
         let res = resp.data
         if (res.code == 200) {

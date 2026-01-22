@@ -18,7 +18,8 @@
       </a-form-model-item>
     </a-form-model>
     <div class="linux-list">
-      <a-table :loading="loading" :columns="columns" :data-source="list" @change="changePage" :pagination="pagination" :rowKey="(record) => { return record.id;}">
+      <div class="table-wrapper">
+        <a-table :loading="loading" :columns="columns" :data-source="list" @change="changePage" :pagination="pagination" :rowKey="(record) => { return record.id;}">
         <span slot="created" slot-scope="record">{{record.created | parsetime }}</span>
         <span slot="status" slot-scope="record">
           <a-switch :checked="record.status == '0' ? true : false" checked-children="启用" un-checked-children="禁用" @change="onStatusChange($event, record)" />
@@ -31,6 +32,7 @@
           </a-popconfirm>
         </span>
       </a-table>
+      </div>
     </div>
   </page-layout>
 </template>
@@ -369,5 +371,16 @@ export default {
   height: 64px;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
+}
+.linux-list {
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    min-width: 0;
+    /deep/ .ant-table {
+      min-width: 1200px;
+    }
+  }
 }
 </style>

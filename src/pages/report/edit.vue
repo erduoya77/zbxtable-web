@@ -213,8 +213,8 @@ export default {
           if (res.code == 200) {
             this.form = res.data.items || []
             this.form.items = res.data.items.items.split(',')
-            console.log(this.form.items)
-            console.log(this.form)
+            
+            
           }
         })
         .finally(() => {
@@ -223,11 +223,11 @@ export default {
     },
     onSubmit() {
       reportPut(this.id, this.form).then((resp) => {
-        console.log(this.form)
+        
         let res = resp.data
         if (res.code == 200) {
           this.$message.success(this.$t('message_task_edited'))
-          console.log(this.form)
+          
           this.$router.push('/report/traffic')
         }
       })
@@ -244,7 +244,7 @@ export default {
         let res = resp.data
         if (res.code == 200) {
           this.HostsList = res.data.items
-          console.log(this.HostsList)
+          
           this.hostsFilterList = this.HostsList
           this.curHostsList = this.hostsFilterList.slice(0, selectSize)
         }
@@ -286,7 +286,7 @@ export default {
       this.curHostsList = this.hostsFilterList.slice(0, selectSize)
     }),
     handleFlowChange(value) {
-      console.log('flow', value)
+      
       this.drawerEdge.FlowName = value.label
       this.drawerEdge.FlowID = value.key
       this.selectCell.attr('line/FlowName', this.drawerEdge.FlowName)
@@ -312,7 +312,7 @@ export default {
       this.curFlowItemList = this.flowItemFilterList.slice(0, selectSize)
     }),
     statuschanage(checked) {
-      console.log(checked)
+      
     },
     back() {
       this.$router.push('/report/traffic')

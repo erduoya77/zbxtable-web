@@ -61,53 +61,7 @@
       </a-row>
     </a-card>
     <div style="width: 100%;height: 20px;"></div>
-    <a-card :bodyStyle="{boxShadow: '0 1px 8px 0 #ddd'}" :loading="!loading4 && !loading5">
-      <a-row :gutter="16">
-        <a-col :xl="{ span: 12 }" :lg="{ span: 24 }">
-          <h2 class="homeH2">{{ $t('windows_systems_title') }}</h2>
-          <a-card :title="$t('cpu_top5_title')" :headStyle="{ background: '#FAFBFC' }" size="small" :loading="!loading4">
-            <div class="homePies">
-              <div class="homePied" v-for="(v, i) in winC" :key="'1'+i">
-                <div class="homePie">
-                  <pie :name="v.hostname" :rate="v.score" :height="130"></pie>
-                </div>
-                <div class="homePieN">{{v.hostname}}</div>
-              </div>
-            </div>
-          </a-card>
-        </a-col>
-        <a-col :xl="{ span: 12 }" :lg="{ span: 24 }">
-          <a-card :title="$t('memory_top5_title')" :headStyle="{ background: '#FAFBFC' }" :bodyStyle="{ padding: 0 }" size="small" :loading="!loading5">
-            <div class="homeLegent" v-if="winM.length > 0">
-              <div class="homeLegent1">
-                <div class="homeLeItem1">
-                  <div class="homeLeLeft">
-                    <div class="homeLeLeft1"><img src="../../assets/img/top1.png" alt=""><span>{{winM[0].score}}%</span></div>
-                    <div class="homeLeLeft2">{{winM[0].hostname}}</div>
-                  </div>
-                  <div class="homeLeRight">
-                    <legent :rate="winM[0].score" :height="38"></legent>
-                  </div>
-                </div>
-              </div>
-              <div class="homeLegent2">
-                <div class="homeLeItem" v-for="(v, i) in winM.slice(1)" :key="i">
-                  <div class="homeLeTop">
-                    <div class="homeLeTop1"><img :src="require('../../assets/img/top'+(i+2)+'.png')" alt=""></div>
-                    <div class="homeLeTop2">{{v.hostname}}</div>
-                    <div class="homeLeTop3">{{v.score}}%</div>
-                  </div>
-                  <div class="homeLeBot">
-                    <legent :rate="v.score"></legent>
-                  </div>
-                </div>
-                <div class="homeLeItem" v-for="i in 5-winM.length" :key="i"></div>
-              </div>
-            </div>
-          </a-card>
-        </a-col>
-      </a-row>
-    </a-card>
+
     <div style="width: 100%;height: 20px;"></div>
     <a-card :bodyStyle="{boxShadow: '0 1px 8px 0 #ddd'}" :loading="!loading6 && !loading7">
       <a-row :gutter="16">

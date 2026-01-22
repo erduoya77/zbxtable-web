@@ -46,22 +46,7 @@
         </a-card>
       </a-col>
     </a-row>
-    <a-row style="margin: 20px -12px 0">
-      <a-col style="padding: 0 12px" :xl="24" :lg="24" :md="24" :sm="24" :xs="24">
-        <a-card title="Windows TOP5" :headStyle="{background: '#ecf8ff'}" size="small">
-          <div class="home_line">
-            <div style="flex: 0 0 50%" v-if="winC && winC.length">
-              <h3>CPU使用率</h3>
-              <ver-line :mock="winC" />
-            </div>
-            <div style="flex: 0 0 50%;margin-left: 20px;" v-if="winM && winM.length">
-              <h3>内存使用率</h3>
-              <ver-line1 :mock="winM" />
-            </div>
-          </div>
-        </a-card> 
-      </a-col>
-    </a-row>
+
     <a-row style="margin: 20px -12px">
       <a-col style="padding: 0 12px" :xl="24" :lg="24" :md="24" :sm="24" :xs="24">
         <a-card title="Linux操作系统 TOP5" :headStyle="{background: '#ecf8ff'}" size="small">

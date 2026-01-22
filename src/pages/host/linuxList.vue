@@ -19,17 +19,20 @@
       </a-form-model-item>
     </a-form-model>
     <div class="linux-list">
-      <a-table :loading="loading" :columns="columns" :data-source="list" @change="changePage" :pagination="pagination" :rowKey="(record) => { return record.hostid;}">
+      <div class="table-wrapper">
+        <a-table :loading="loading" :columns="columns" :data-source="list" @change="handleTableChange" :pagination="pagination" :rowKey="(record) => { return record.hostid;}">
         <span slot="hostid" slot-scope="record">{{record.hostid}}</span>
         <div slot="name" slot-scope="record">{{record.name}}</div>
-        <div slot="os" slot-scope="record">{{record.os}}</div>
         <div slot="interfaces" slot-scope="record">{{record.interfaces}}</div>
         <span slot="uptime" slot-scope="record">{{record.uptime||'--'}}</span>
-        <div slot="cpu_utilization" slot-scope="record">
-          <a-progress :percent="parseFloat(record.cpu_utilization || 0)" size="small" status="active" />
+        <div slot="cpu_utilization" slot-scope="text, record">
+          <a-progress :percent="getPercent(text)" size="small" status="active" />
         </div>
-        <div slot="memory_utilization" slot-scope="record">
-          <a-progress :percent="parseFloat(record.memory_utilization || 0)" size="small" status="active" />
+        <div slot="memory_utilization" slot-scope="text, record">
+          <a-progress :percent="getPercent(text)" size="small" status="active" />
+        </div>
+        <div slot="disk_utilization" slot-scope="text, record">
+          <a-progress :percent="getPercent(text)" size="small" status="active" />
         </div>
         <div slot="ping" slot-scope="record">
           <a-tag v-if="record.ping.includes('Up')" color="#34af67">Up</a-tag>
@@ -52,6 +55,7 @@
           <a-button class="pd20 paddingleft0" type="link" size="small" @click="seeDetail(record)">详细信息</a-button>
         </span>
       </a-table>
+      </div>
       <a-modal :visible="visible" width="1400px" title="图形查看" @ok="handleCancel" @cancel="handleCancel">
         <a-row>
           <a-col>
@@ -110,6 +114,8 @@ export default {
       interfaces: '',
       hosttype: 'VM_LIN',
       loading: false,
+      sortField: '',
+      sortOrder: '',
       visible: false,
       timeValue: '',
       beginTime: '',
@@ -138,12 +144,6 @@ export default {
           scopedSlots: { customRender: 'interfaces' }
         },
         {
-          title: '内核版本',
-          key: 'os',
-          align: 'left',
-          scopedSlots: { customRender: 'os' }
-        },
-        {
           title: '运行时长',
           key: 'uptime',
           align: 'left',
@@ -152,16 +152,29 @@ export default {
         {
           title: 'CPU使用率',
           key: 'cpu_utilization',
+          dataIndex: 'cpu_utilization',
           align: 'left',
           width: '150px',
+          sorter: true,
           scopedSlots: { customRender: 'cpu_utilization' }
         },
         {
           title: '内存使用率',
           key: 'memory_utilization',
+          dataIndex: 'memory_utilization',
           align: 'left',
           width: '150px',
+          sorter: true,
           scopedSlots: { customRender: 'memory_utilization' }
+        },
+        {
+          title: '磁盘使用率',
+          key: 'disk_utilization',
+          dataIndex: 'disk_utilization',
+          align: 'left',
+          width: '150px',
+          sorter: true,
+          scopedSlots: { customRender: 'disk_utilization' }
         },
         {
           title: 'Ping(Sec/Loss)',
@@ -193,15 +206,6 @@ export default {
         pageSize: 10,
         'show-size-changer': true,
         'show-total': (total) => `共 ${total} 条数据`
-      },
-      pagination: {
-        total: 0,
-        current: 1,
-        'show-quick-jumper': true,
-        'page-size-options': ['10', '20', '30', '40', '50', '100', '200'],
-        pageSize: 10,
-        'show-size-changer': true,
-        'show-total': (total) => `共 ${total} 条数据`
       }
     }
   },
@@ -220,14 +224,20 @@ export default {
   methods: {
     init() {
       this.loading = true
-      hostList({
+      const params = {
         page: this.page,
         limit: this.pageSize,
         hosttype: this.hosttype,
         hosts: this.hosts,
         ip: this.interfaces,
         available: this.available
-      })
+      }
+      // 只有在有排序字段时才添加排序参数
+      if (this.sortField && this.sortField !== '') {
+        params.sortField = this.sortField
+        params.sortOrder = this.sortOrder || 'asc'
+      }
+      hostList(params)
         .then((resp) => {
           let res = resp.data
           if (res.code == 200) {
@@ -235,6 +245,12 @@ export default {
             this.pagination.current = this.page
             this.pagination.pageSize = this.pageSize
             this.list = res.data.items || []
+            if (this.list.length > 0) {
+              console.log('First item:', this.list[0])
+              console.log('CPU:', this.list[0].cpu_utilization)
+              console.log('Memory:', this.list[0].memory_utilization)
+              console.log('Disk:', this.list[0].disk_utilization)
+            }
           }
         })
         .finally(() => {
@@ -260,8 +276,32 @@ export default {
         moment(ntime, 'YYYY-MM-DD HH:mm:ss')
       ]
     },
-    changePage(e) {
+    handleTableChange(pagination, filters, sorter) {
+      // ant-design-vue 表格 change 事件参数：pagination, filters, sorter
       // 切换页码
+      this.page = pagination.current
+      this.pageSize = pagination.pageSize
+      // 处理排序
+      if (sorter && (sorter.columnKey || sorter.field)) {
+        const field = sorter.columnKey || sorter.field
+        if (sorter.order) {
+          // 有排序方向（升序或降序）
+          this.sortField = field
+          this.sortOrder = sorter.order === 'ascend' ? 'asc' : 'desc'
+        } else {
+          // 取消排序
+          this.sortField = ''
+          this.sortOrder = ''
+        }
+      } else {
+        // 没有排序
+        this.sortField = ''
+        this.sortOrder = ''
+      }
+      this.init()
+    },
+    changePage(e) {
+      // 兼容旧的分页方法（如果其他地方调用）
       this.page = e.current
       this.pageSize = e.pageSize
       this.init()
@@ -338,6 +378,16 @@ export default {
         this.init()
       }
     },
+    getPercent(value) {
+      if (value === null || value === undefined || value === '') {
+        return 0
+      }
+      // 去除百分号和空格，然后转换为数字
+      const str = String(value).replace(/\s*%\s*/g, '').trim()
+      const num = parseFloat(str)
+      const result = isNaN(num) ? 0 : num
+      return result
+    },
     restDate() {
       let ntime = new Date(),
         qtime = new Date(new Date().getTime() - 2 * 60 * 60 * 1000)
@@ -396,6 +446,15 @@ export default {
   }
   /deep/ .ant-progress-text {
     margin-left: 2px;
+  }
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    min-width: 0;
+    /deep/ .ant-table {
+      min-width: 1200px;
+    }
   }
 }
 .png-data-container {

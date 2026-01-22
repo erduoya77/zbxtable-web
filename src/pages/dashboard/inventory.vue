@@ -268,10 +268,10 @@ export default {
     },
     setDate_hw_install(date, dateString) {
       this.form.date_hw_install = dateString
-      console.log(dateString);
+      
     },
     setDate_hw_expiry(date, dateString) {
-      console.log(dateString);
+      
       this.form.date_hw_expiry = dateString
     },
     setMac(e) {

@@ -381,7 +381,7 @@ export default {
           nodes.push(item)
         }
       })
-      // console.log('dataJson', dataJson)
+      // 
       let params = JSON.stringify({
         edges: JSON.stringify(edges),
         nodes: JSON.stringify(nodes),

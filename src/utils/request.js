@@ -128,7 +128,7 @@ function loadInterceptors(interceptors, options) {
 	})
 	// 加载响应拦截器
 	response.forEach((item) => {
-		console.log(item)
+		
 		let { onFulfilled, onRejected } = item
 		if (!onFulfilled || typeof onFulfilled !== 'function') {
 			onFulfilled = (response) => response

@@ -17,8 +17,9 @@
         <a-button type="primary" style="margin-left: 10px;" @click="showModal">新增</a-button>
       </a-form-model-item>
     </a-form-model>
-    <div>
-      <a-table :loading="loading" :columns="columns" :data-source="list" @change="changePage" :pagination="pagination" :rowKey="(record) => { return record.id;}">
+    <div class="linux-list">
+      <div class="table-wrapper">
+        <a-table :loading="loading" :columns="columns" :data-source="list" @change="changePage" :pagination="pagination" :rowKey="(record) => { return record.id;}">
         <span slot="status" slot-scope="record">
           <a-switch :checked="record.status == '0' ? true : false" checked-children="启用" un-checked-children="禁用" @change="onStatusChange($event, record)" />
         </span>
@@ -33,6 +34,7 @@
           </a-popconfirm>
         </span>
       </a-table>
+      </div>
     </div>
     <a-modal title="新增规则" :visible="visible" :confirm-loading="confirmLoading" @ok="createRule" @cancel="handleCancel" width="1000px">
       <template>
@@ -255,7 +257,7 @@ export default {
       rChannelOptions: [
         { value: "mail", label: "邮件" },
         { value: "wechat", label: "微信" },
-        // { value: "dingding", label: "钉钉" },
+        { value: "dingtalk", label: "钉钉" },
         // { value: "sms", label: "短信" },
       ],
       rFuncOptions: [
@@ -613,6 +615,17 @@ export default {
   width: 48px;
   height: 48px;
   border-radius: 48px;
+}
+.linux-list {
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    min-width: 0;
+    /deep/ .ant-table {
+      min-width: 1200px;
+    }
+  }
 }
 .new-btn {
   border-radius: 2px;

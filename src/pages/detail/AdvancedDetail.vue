@@ -159,7 +159,7 @@ export default {
   },
   methods: {
     onTabChange (key) {
-      console.log(key)
+      
     }
   },
 }
